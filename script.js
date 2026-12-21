@@ -1466,7 +1466,8 @@ function updateDashboard() {
 
 
 
-    let totalKPIValue = 0;
+    let totalKPIValue = 0;
+    let totalSalesAmount = 0;
 
 
 
@@ -1534,7 +1535,8 @@ function updateDashboard() {
 
 
 
-        totalKPIValue += val;
+        totalKPIValue += val;
+        totalSalesAmount += (Number(item.price) || 0);
 
 
 
@@ -1586,7 +1588,7 @@ function updateDashboard() {
 
 
 
-    updateSummaryDOM(summaryData, totalKPIValue);
+    updateSummaryDOM(summaryData, totalKPIValue, totalSalesAmount);
 
 
 
@@ -1622,7 +1624,7 @@ function updateDashboard() {
 
 
 
-function updateSummaryDOM(summaryData, total) {
+function updateSummaryDOM(summaryData, total, totalSales = 0) {
 
 
 
@@ -1870,7 +1872,11 @@ function updateSummaryDOM(summaryData, total) {
 
 
 
-    els.kpiTotalAmount.innerText = f(total);
+    els.kpiTotalAmount.innerText = f(total);
+    const totalSalesEl = document.getElementById('kpi-total-sales-amount');
+    if (totalSalesEl) totalSalesEl.innerText = f(totalSales);
+    const totalSalesCountEl = document.getElementById('kpi-total-sales-count');
+    if (totalSalesCountEl) totalSalesCountEl.innerText = filteredData.length.toLocaleString('th-TH');
 
 
 
